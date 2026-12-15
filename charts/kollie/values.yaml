@@ -117,6 +117,11 @@ tolerations: []
 affinity: {}
 
 config:
+  ingressLookup:
+    # An empty value uses Kollie's default environment label key, tails-environment.
+    environmentLabelKey: ""
+    # An empty value uses Kollie's default app label key, tails-app-name.
+    appLabelKey: ""
   appTemplates: |-
     [
       {

@@ -1,22 +1,17 @@
-from typing import Optional
+import os
+
 from kubernetes import client
 
 
-def get_ingress(env_name: str, app_name: str) -> Optional[client.V1IngressList]:
-    """
-    Get an ingress from the cluster with specific labels.
-
-    You will notice that the namespace is defaulted to the env_name.
-    The reason for this is that in Kollie each environment has its own namespace.
-
-    Args:
-        env_name (str): Value for the 'env' label
-        app_name (str): Value for the 'app' label
-    """
+def get_ingress(env_name: str, app_name: str) -> client.V1Ingress | None:
+    """Find the first Ingress matching the environment and app labels."""
+    environment_label_key = (
+        os.getenv("KOLLIE_INGRESS_ENVIRONMENT_LABEL_KEY") or "tails-environment"
+    )
+    app_label_key = os.getenv("KOLLIE_INGRESS_APP_LABEL_KEY") or "tails-app-name"
+    label_selector = f"{environment_label_key}={env_name},{app_label_key}={app_name}"
 
     api = client.NetworkingV1Api()
-    label_selector = f"tails-environment={env_name},tails-app-name={app_name}"
-
     ingresses = api.list_ingress_for_all_namespaces(label_selector=label_selector)
 
     if ingresses.items:
