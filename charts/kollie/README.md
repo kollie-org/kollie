@@ -67,3 +67,14 @@ spec:
 ```
 
 Please see [values.yaml](./values.yaml) for more details on how to configure Kollie. Watch this space for an example repository with a complete example.
+
+## Ingress lookup
+
+Kollie finds an app's Ingress with the label selector `tails-environment={env_name},tails-app-name={app_name}`. Set `config.ingressLabelSelector` if your Ingresses use different labels:
+
+```yaml
+config:
+  ingressLabelSelector: "preview.example.com/environment={env_name},app.kubernetes.io/name={app_name}"
+```
+
+The value is a Kubernetes label selector template. Kollie replaces `{env_name}` and `{app_name}` with the environment and app names, so the selector can use any number of labels. An omitted or empty value uses the default. Outside Helm, set `KOLLIE_INGRESS_LABEL_SELECTOR` on the web process.

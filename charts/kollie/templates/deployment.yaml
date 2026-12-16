@@ -80,6 +80,10 @@ spec:
               value: {{ .Values.config.leaseExclusionList | quote }}
             - name: KOLLIE_DEFAULT_FLUX_REPOSITORY
               value: {{ .Values.config.defaultFluxRepository | quote }}
+            {{- with .Values.config.ingressLabelSelector }}
+            - name: KOLLIE_INGRESS_LABEL_SELECTOR
+              value: {{ . | quote }}
+            {{- end }}
       volumes:
         - emptyDir: {}
           name: tmp

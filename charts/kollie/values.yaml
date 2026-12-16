@@ -117,6 +117,10 @@ tolerations: []
 affinity: {}
 
 config:
+  # Label selector template used to find an app's Ingress. Kollie replaces
+  # {env_name} and {app_name}. An empty value uses
+  # "tails-environment={env_name},tails-app-name={app_name}".
+  ingressLabelSelector: ""
   appTemplates: |-
     [
       {
