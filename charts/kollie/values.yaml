@@ -117,11 +117,10 @@ tolerations: []
 affinity: {}
 
 config:
-  ingressLookup:
-    # An empty value uses Kollie's default environment label key, tails-environment.
-    environmentLabelKey: ""
-    # An empty value uses Kollie's default app label key, tails-app-name.
-    appLabelKey: ""
+  # Label selector template used to find an app's Ingress. Kollie replaces
+  # {env_name} and {app_name}. An empty value uses
+  # "tails-environment={env_name},tails-app-name={app_name}".
+  ingressLabelSelector: ""
   appTemplates: |-
     [
       {

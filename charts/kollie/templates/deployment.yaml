@@ -80,15 +80,9 @@ spec:
               value: {{ .Values.config.leaseExclusionList | quote }}
             - name: KOLLIE_DEFAULT_FLUX_REPOSITORY
               value: {{ .Values.config.defaultFluxRepository | quote }}
-            {{- with .Values.config.ingressLookup }}
-            {{- with .environmentLabelKey }}
-            - name: KOLLIE_INGRESS_ENVIRONMENT_LABEL_KEY
+            {{- with .Values.config.ingressLabelSelector }}
+            - name: KOLLIE_INGRESS_LABEL_SELECTOR
               value: {{ . | quote }}
-            {{- end }}
-            {{- with .appLabelKey }}
-            - name: KOLLIE_INGRESS_APP_LABEL_KEY
-              value: {{ . | quote }}
-            {{- end }}
             {{- end }}
       volumes:
         - emptyDir: {}
