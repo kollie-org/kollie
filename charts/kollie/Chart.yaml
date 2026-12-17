@@ -2,7 +2,7 @@ apiVersion: v2
 name: kollie
 description: A Helm chart Kollie
 type: application
-version: 0.2.0
-appVersion: "0.2.0"
+version: 0.3.0
+appVersion: "0.3.0"
 maintainers:
   - name: cablespaghetti
